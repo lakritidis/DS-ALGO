@@ -2,6 +2,7 @@ import comparator.Comparator;
 
 import tutorial.Artist;
 import tutorial.Painter;
+import tutorial.Jcf;
 
 import lists.SearchNodeList;
 import lists.SNode;
@@ -21,6 +22,9 @@ import hashing.hashingWithLinearProbing;
 import items.*;
 
 public class App {
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Java Tutorials
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static void JavaTutorial() {
 		Artist picasso = new Artist();
 		Artist dali = new Artist();
@@ -39,6 +43,20 @@ public class App {
 		dali.displayArtistBio();
 		dali2.displayArtistBio();
 		System.out.println("Style : "+elGreco.getStyle());
+	}
+
+	public static void JcfTutorial() {
+		Jcf jcf = new Jcf();
+		jcf.arrayList_example();
+		jcf.arrayList_example2();
+		jcf.LinkedList_example();
+		jcf.LinkedList_example2();
+		jcf.QueueLinkedList_example();
+		jcf.PriorityQueue_example();
+		jcf.HashSet_example();
+		jcf.TreeSet_example();
+		jcf.HashMap_example();
+		jcf.TreeMap_example();
 	}
 
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -328,7 +346,7 @@ public class App {
 		hashTable.showHashTable();
 	}
 
-		public static void hashingWithLinearProbing_example() {
+	public static void hashingWithLinearProbing_example() {
 		int tableSize = 13;
 		hashingWithLinearProbing hashTable =
 			new hashingWithLinearProbing(tableSize, new hashOperator(tableSize), new Comparator());
@@ -349,24 +367,28 @@ public class App {
 	}
 
     public static void main(String[] args) throws Exception {
-		// java Tutorial
+		// Java/Java Collections Framework Tutorials
 		// JavaTutorial();
+		// JcfTutorial();
 
 		// Sorting
 		// checkSortingFunctions();
 
 		// Linked Lists
 		// checkLinkedLists();
-
 		// SearchNodeList_example();
+
+		// Trees
 		// BSTree_example(true);
 		// AvlTree_example(true);
 		// RedBlackTree_example(true);
 		// abTree_example(false);
 
-		hashingWithChaining_example();
-		hashingWithLinearProbing_example();
+		// Hashing
+		// hashingWithChaining_example();
+		// hashingWithLinearProbing_example();
 
-		System.out.print("OK");
+		// Priority Queues
+		// System.out.print("OK");
     }
 }
