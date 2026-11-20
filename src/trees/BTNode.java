@@ -6,7 +6,9 @@ public class BTNode {
 	private BTNode left, right, parent; // Pointers to the parent and the left and right children.
 
 	// Empty constructor
-	public BTNode() { }
+	public BTNode() {
+		
+	}
 
 	// Constructor
 	public BTNode(Object o, BTNode u, BTNode v, BTNode w) {
@@ -17,7 +19,9 @@ public class BTNode {
 	}
 
 	// Returns the element that is stored in the node.
-	public Object getElement() { return element; }
+	public Object getElement() {
+		return element;
+	}
 
 	// Sets the element to be stored in the node.
 	public void setElement(Object o) {

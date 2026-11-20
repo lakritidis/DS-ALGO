@@ -7,7 +7,6 @@ import tutorial.Jcf;
 import lists.SearchNodeList;
 import lists.SNode;
 import lists.SinglyNodeList;
-
 import trees.AvlTree;
 import trees.BinarySearchTree;
 import trees.RedBlackTree;
@@ -18,6 +17,8 @@ import hashing.hashOperator;
 import hashing.hashingWithChaining;
 import hashing.hashingWithLinearProbing;
 
+import priorityQueues.BinomialQueue;
+import priorityQueues.FibonacciHeap;
 
 import items.*;
 
@@ -45,6 +46,9 @@ public class App {
 		System.out.println("Style : "+elGreco.getStyle());
 	}
 
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Java Collections Framework
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static void JcfTutorial() {
 		Jcf jcf = new Jcf();
 		jcf.arrayList_example();
@@ -199,7 +203,9 @@ public class App {
 		}
 	}
 
-	// Binary tree traversals example
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Tree Traversals
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static void traversals_example(BinarySearchTree tree) {
 		System.out.println();
 		System.out.print("Pre-Order Traversal: ");
@@ -214,7 +220,9 @@ public class App {
 		tree.InOrder();
 	}
 
-	// Binary Search Tree example
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Binary Search Tree
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static BinarySearchTree BSTree_example(boolean exec_deletions) {
 		BinarySearchTree bst = new BinarySearchTree(new Comparator());
 		bst.insertItem(new Item(6, "payload for key 6"));
@@ -242,7 +250,9 @@ public class App {
 		return bst;
 	}
 
-	// AVL Tree example
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// AVL Tree
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static AvlTree AvlTree_example(boolean exec_deletions) {
 		AvlTree avl = new AvlTree(new Comparator());
 		avl.insertItem(new AvlItem(6, "payload for key 6"));
@@ -270,7 +280,9 @@ public class App {
 		return avl;
 	}
 
-	// Red-Black Tree example
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Red-Black Tree
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static RedBlackTree RedBlackTree_example(boolean exec_deletions) {
 		RedBlackTree rbt = new RedBlackTree(new Comparator());
 		rbt.insertItem(new RedBlackItem(6, "payload for key 6", false));
@@ -298,7 +310,9 @@ public class App {
 		return rbt;
 	}
 
-	// a-b Tree example
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// (a,b)-Tree
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static void abTree_example(boolean exec_deletions) {
 		abTree abt = new abTree(2, 4, new Comparator());
 
@@ -327,7 +341,10 @@ public class App {
 		abt.showTree((abTNode)abt.root(), 0);
 	}
 
-	public static void hashingWithChaining_example() {
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Hashing with linear chains
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	public static void hashingWithChaining_example(boolean exec_deletions) {
 		int tableSize = 7;
 		hashingWithChaining hashTable = new hashingWithChaining(tableSize, new hashOperator(tableSize));
 
@@ -343,10 +360,23 @@ public class App {
 		hashTable.insertItem(new Item(19, "payload for key 19"));
 		hashTable.insertItem(new Item(4, "payload for key 4"));
 		hashTable.insertItem(new Item(11, "payload for key 11"));
+
+		if (exec_deletions) {
+			hashTable.deleteItem(6);
+			hashTable.deleteItem(9);
+			hashTable.deleteItem(14);
+			hashTable.deleteItem(4);
+			hashTable.deleteItem(5);
+			hashTable.deleteItem(20);
+			hashTable.deleteItem(17);
+		}
 		hashTable.showHashTable();
 	}
 
-	public static void hashingWithLinearProbing_example() {
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Hashing with open addressing (linear probing)
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	public static void hashingWithLinearProbing_example(boolean exec_deletions) {
 		int tableSize = 13;
 		hashingWithLinearProbing hashTable =
 			new hashingWithLinearProbing(tableSize, new hashOperator(tableSize), new Comparator());
@@ -363,7 +393,130 @@ public class App {
 		hashTable.insertItem(new Item(19, "payload for key 19"));
 		hashTable.insertItem(new Item(4, "payload for key 4"));
 		hashTable.insertItem(new Item(11, "payload for key 11"));
+
+		if (exec_deletions) {
+			hashTable.deleteItem(6);
+			hashTable.deleteItem(9);
+			hashTable.deleteItem(14);
+			hashTable.deleteItem(4);
+			hashTable.deleteItem(5);
+			hashTable.deleteItem(20);
+			hashTable.deleteItem(17);
+		}
+
 		hashTable.showHashTable();
+	}
+
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Binomial Queue
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	public static void binomialQueue_example(boolean demostrate_meld, boolean exec_deletions) {
+		System.out.println("Building a Binomial Queue...");
+		BinomialQueue BQ = new BinomialQueue(new Comparator(), 8);
+		BQ.insert(new Item(6, "payload for key 6"));
+		BQ.insert(new Item(9, "payload for key 9"));
+		BQ.insert(new Item(14, "payload for key 14"));
+		BQ.insert(new Item(17, "payload for key 17"));
+		BQ.insert(new Item(5, "payload for key 5"));
+		BQ.insert(new Item(7, "payload for key 7"));
+		BQ.insert(new Item(16, "payload for key 16"));
+		BQ.insert(new Item(20, "payload for key 20"));
+		BQ.insert(new Item(18, "payload for key 18"));
+		BQ.insert(new Item(19, "payload for key 19"));
+		BQ.insert(new Item(4, "payload for key 4"));
+		BQ.insert(new Item(11, "payload for key 11"));
+		BQ.showBQ();
+
+		if (demostrate_meld) {
+			System.out.println("\n\nBuilding a second Binomial Queue to demonstrate meld...");
+			BinomialQueue BQ2 = new BinomialQueue(new Comparator(), 8);
+			BQ2.insert(new Item(116, "payload for key 116"));
+			BQ2.insert(new Item(119, "payload for key 119"));
+			BQ2.insert(new Item(141, "payload for key 141"));
+			BQ2.insert(new Item(171, "payload for key 171"));
+			BQ2.insert(new Item(115, "payload for key 115"));
+			BQ2.insert(new Item(117, "payload for key 117"));
+			BQ2.insert(new Item(161, "payload for key 161"));
+			BQ2.insert(new Item(120, "payload for key 120"));
+			BQ2.insert(new Item(118, "payload for key 118"));
+			BQ2.insert(new Item(119, "payload for key 119"));
+			BQ2.insert(new Item(114, "payload for key 114"));
+			BQ2.insert(new Item(111, "payload for key 111"));
+			BQ2.insert(new Item(6, "payload for key 6"));
+			BQ2.insert(new Item(9, "payload for key 9"));
+			BQ2.insert(new Item(14, "payload for key 14"));
+			BQ2.insert(new Item(17, "payload for key 17"));
+			BQ2.insert(new Item(5, "payload for key 5"));
+			BQ2.showBQ();
+
+			System.out.println("\n\nMelding");
+			BQ.meldBQ(BQ2);
+			BQ.showBQ();
+		}
+
+		if (exec_deletions) {
+			while (BQ.size() > 0) {
+				System.out.println("\n\nRemoving min element...");
+				BQ.removeMin();
+				BQ.showBQ();
+			}
+		}
+	}
+
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Fibonacci heap
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	public static void fibonacciHeap_example(boolean demostrate_meld, boolean exec_deletions) {
+		System.out.println("Building a Fibonacci Heap...");
+		FibonacciHeap FH = new FibonacciHeap(new Comparator());
+		FH.insert(new Item(6, "payload for key 6"));
+		FH.insert(new Item(9, "payload for key 9"));
+		FH.insert(new Item(14, "payload for key 14"));
+		FH.insert(new Item(17, "payload for key 17"));
+		FH.insert(new Item(5, "payload for key 5"));
+		FH.insert(new Item(7, "payload for key 7"));
+		FH.insert(new Item(16, "payload for key 16"));
+		FH.insert(new Item(20, "payload for key 20"));
+		FH.insert(new Item(18, "payload for key 18"));
+		FH.insert(new Item(19, "payload for key 19"));
+		FH.insert(new Item(4, "payload for key 4"));
+		FH.insert(new Item(11, "payload for key 11"));
+		FH.showFH();
+
+		if (demostrate_meld) {
+			System.out.println("\n\nBuilding a second Fibonacci Heap to demonstrate meld...");
+			FibonacciHeap FH2 = new FibonacciHeap(new Comparator());
+			FH2.insert(new Item(116, "payload for key 116"));
+			FH2.insert(new Item(119, "payload for key 119"));
+			FH2.insert(new Item(141, "payload for key 141"));
+			FH2.insert(new Item(171, "payload for key 171"));
+			FH2.insert(new Item(115, "payload for key 115"));
+			FH2.insert(new Item(117, "payload for key 117"));
+			FH2.insert(new Item(161, "payload for key 161"));
+			FH2.insert(new Item(120, "payload for key 120"));
+			FH2.insert(new Item(118, "payload for key 118"));
+			FH2.insert(new Item(119, "payload for key 119"));
+			FH2.insert(new Item(114, "payload for key 114"));
+			FH2.insert(new Item(111, "payload for key 111"));
+			FH2.insert(new Item(6, "payload for key 6"));
+			FH2.insert(new Item(9, "payload for key 9"));
+			FH2.insert(new Item(14, "payload for key 14"));
+			FH2.insert(new Item(17, "payload for key 17"));
+			FH2.insert(new Item(5, "payload for key 5"));
+			FH2.showFH();
+
+			System.out.println("\n\nMelding");
+			FH.meldFH(FH2);
+			FH.showFH();
+		}
+
+		if (exec_deletions) {
+			while (FH.size() > 0) {
+				System.out.println("\n\nRemoving min element...");
+				FH.removeMin();
+				FH.showFH();
+			}
+		}
 	}
 
     public static void main(String[] args) throws Exception {
@@ -385,10 +538,13 @@ public class App {
 		// abTree_example(false);
 
 		// Hashing
-		// hashingWithChaining_example();
-		// hashingWithLinearProbing_example();
+		// hashingWithChaining_example(true);
+		// hashingWithLinearProbing_example(true);
 
 		// Priority Queues
+		// binomialQueue_example(true, true);
+		fibonacciHeap_example(true, true);
+
 		// System.out.print("OK");
     }
 }
