@@ -303,7 +303,6 @@ public class FibonacciHeap {
 		}
 	}
 
-
 	public void showFH (fqNode v) {
 		fqNode cursor = v;
 		Vector<fqNode> A = new Vector<fqNode>(nofItems);	

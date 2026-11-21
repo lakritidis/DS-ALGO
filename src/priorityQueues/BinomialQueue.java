@@ -66,7 +66,7 @@ public class BinomialQueue {
 					Forest.set(j, root);
 					break;
 				} else {
-					root= mergeTrees(root, (bqNode)Forest.get(j)); 
+					root = mergeTrees(root, (bqNode)Forest.get(j)); 
 					Forest.set(j, null);
 					j++;
 				}
@@ -210,7 +210,7 @@ public class BinomialQueue {
 			if (cursorQ == null) {			// X+0+Y
 				if (carry == null) ;		// X+0+0
 				else {						// X+0+1
-					if (cursor==null) {		// 0+0+1
+					if (cursor == null) {	// 0+0+1
 						Forest.set(j, carry);
 					} else {				// 1+0+1
 						carry = mergeTrees(cursor, carry);
@@ -218,15 +218,15 @@ public class BinomialQueue {
 					}
 				}
 			} else {						// X+1+Y
-				if (carry==null) {			// X+1+0
+				if (carry == null) {		// X+1+0
 					if (cursor == null) {	// 0+1+0
 						Forest.set(j, cursorQ);
 					} else {				// 1+1+0
-						carry=mergeTrees(cursor, cursorQ);
+						carry = mergeTrees(cursor, cursorQ);
 						Forest.set(j, null);
 					}
 				} else {					// X+1+1
-					carry=mergeTrees(carry, cursorQ);
+					carry = mergeTrees(carry, cursorQ);
 				}
 			}    	
 		}

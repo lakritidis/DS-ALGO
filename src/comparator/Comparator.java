@@ -26,6 +26,5 @@ public class Comparator {
 	public boolean greater(Object i, Object j) {
 		return ((Integer)i).intValue() > ((Integer)j).intValue();
 	}
-
 }
 

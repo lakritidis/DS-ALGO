@@ -408,6 +408,25 @@ public class App {
 	}
 
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// Max heap (from DSArray / code in the slides)
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	public static void MaxHeap_array_example(boolean exec_deletions) {
+		Integer [] a = {56, 78, 23, 12, 7, -100, 85, 94, 77, 23, 19, 60, 100, 1, -1};
+		DSA_Array dsa = new DSA_Array(a);
+		dsa.makeHeap(0, a.length - 1);
+		//dsa.print_array();
+
+		dsa.heapSort(0, a.length - 1);
+		//dsa.print_array();
+
+		String [] strar = {"Π", "Α", "Ρ", "A", "Δ", "Ε", "Ι", "Γ", "Μ", "Α", "Δ", "Ι", "Α", "Τ", "Α", "Ξ", "Ε", "Ω", "Σ"};
+		DSA_Array dsa_str = new DSA_Array(strar, true);
+
+		dsa_str.heapify();
+		dsa_str.print_array();
+	}
+
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	//// Binomial Queue
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	public static void binomialQueue_example(boolean demostrate_meld, boolean exec_deletions) {
@@ -542,8 +561,9 @@ public class App {
 		// hashingWithLinearProbing_example(true);
 
 		// Priority Queues
+		MaxHeap_array_example(true);
 		// binomialQueue_example(true, true);
-		fibonacciHeap_example(true, true);
+		// fibonacciHeap_example(true, true);
 
 		// System.out.print("OK");
     }

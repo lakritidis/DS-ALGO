@@ -1,4 +1,5 @@
 import comparator.Comparator;
+import comparator.strComparator;
 import lists.SinglyNodeList;
 
 public class DSA_Array {
@@ -8,6 +9,11 @@ public class DSA_Array {
 	public DSA_Array(Object [] in) {
 		a = in;
 		c = new Comparator();
+	}
+
+	public DSA_Array(Object [] in, boolean str_type) {
+		a = in;
+		c = new strComparator();
 	}
 
 	// Mη αναδρομική υλοποίηση της διαδικασίας δυαδικού ψαξίματος. Η κλάση comparator
@@ -266,6 +272,57 @@ public class DSA_Array {
 			}
 		}
 	}
+
+	// H makeHeap επανορθώνει την δομή σωρού "βυθίζοντας" το στοιχείο στην θέση k όσο χρειάζεται.
+	// Στο τέλος, οι θέσεις k έως Ν ικανοποιούν την σταθερά συνθήκη μεγίστου.
+	public void makeHeap(int k, int N){
+		while (2 * k + 1 <= N) {
+			int maxson = 2 * k + 1;		// o αριστερός γιος του k
+			Object temp;
+			if (maxson < N && c.less(a[maxson], a[maxson + 1])) {
+				maxson++;				// ο δεξιός γιος είναι μεγαλύτερος
+			}
+
+			if (c.less(a[maxson], a[k])) {	// δεν μπορεί να βυθιστεί άλλο
+				break;
+			}
+			temp = a[k]; 				// διαφορετικά, βυθίζεται…
+			a[k] = a[maxson];
+			a[maxson] = temp;
+			k = maxson;
+		}
+	}
+
+	// Μετατρέπει σε heap τον πίνακα a με διαδοχικές κλήσεις της makeHeap.
+	public void heapify() {
+		int N = a.length - 1;
+		int k = N % 2 == 0 ? N/2 - 1 : N/2;
+		Object temp;
+		for (; k >=0 ; k--)	{		// φάση δόμησης Σωρού
+			makeHeap(k, N);
+		}
+	}
+
+	// H ουσιαστική μέθοδος ταξινόμησης, η οποία κάνει χρήση της παραπάνω μεθόδου:
+	// διατάσσει τον πίνακα μεταξύ του left και right χρησιμοποιώντας την κλάση c για προς συγκρίσεις
+	public void heapSort(int left, int right) {
+		int N = right - left;
+
+		// H αρχική θέση χτισίματος
+		int k = N % 2 == 0 ? N/2 - 1 : N/2;
+		Object temp;
+		for (; k >=0 ; k--)	{		// φάση δόμησης Σωρού
+			makeHeap(k, right);
+		}
+
+		while (right > left) {		// φάση επιλογής, διαδοχικά παίρνουμε τα στοιχεία
+			temp = a[left];			// από το μεγαλύτερο προς το μικρότερο
+			a[left] = a[right];
+			a[right] = temp;
+			makeHeap(left, --right);	// εφ' όσον απομακρύνθηκε το μεγαλύτερο, πρέπει να 
+		}								// ξαναγίνει σωρός το υπολειπόμενο τμήμα
+	}
+
 
 	public Object [] get_array() { return a; }
 	public void print_array() {

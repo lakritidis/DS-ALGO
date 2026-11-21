@@ -216,5 +216,4 @@ public class LinkedBinaryTree {
 		postorder(a.getRight());
 		System.out.print(((Item)a.getElement()).getKey() + " ");
 	}
-
 }

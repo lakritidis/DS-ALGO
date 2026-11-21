@@ -27,7 +27,7 @@ public class fqNode extends bqNode {
 
 	// Ορισμός του προηγούμενου κόμβου
 	public void setPrevious(fqNode v) {
-		previous=v;
+		previous = v;
 	}	
 
 	// Επιστροφή της τάξης
