@@ -6,8 +6,10 @@ import trees.BTNode;
 // Κόμβος διωνυμικής ουράς. Base class ο κόμβος δυαδικού δέντρου (BTNode).
 // Δεν ορίζουμε νέα μέλη, απλώς προσθέτουμε κάποιες στοιχειώδεις μεθόδους.
 public class bqNode extends BTNode {
-	// left pointer = first son, right pointer=right sibling
+	// Χρησιμοποιείται η αναπαράσταση πρώτου παιδιού - δεξιού αδελφού
+	// Αριστερός δείκτης = πρώτο παιδί, δεξιός δείκτης = δεξιός αδελφός
   
+	// Constructor
 	public bqNode(Item i) {
 		super(i, null, null, null); 
 	}

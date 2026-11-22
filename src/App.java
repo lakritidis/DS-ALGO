@@ -561,8 +561,8 @@ public class App {
 		// hashingWithLinearProbing_example(true);
 
 		// Priority Queues
-		MaxHeap_array_example(true);
-		// binomialQueue_example(true, true);
+		// MaxHeap_array_example(true);
+		binomialQueue_example(false, true);
 		// fibonacciHeap_example(true, true);
 
 		// System.out.print("OK");

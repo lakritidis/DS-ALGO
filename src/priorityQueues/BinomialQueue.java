@@ -6,12 +6,13 @@ import lists.dynamicArray;
 import tutorial.MyTraversals;
 
 public class BinomialQueue {
-	protected dynamicArray Forest;
-	protected int nofItems;
-	protected int minPosition;
-	protected bqNode minItemNode;
+	protected dynamicArray Forest;	// Το δάσος των διωνυμικών δέντρων
+	protected int nofItems;			// Πλήθος στοιχείων
+	protected int minPosition;		// Θέση ελαχίστου
+	protected bqNode minItemNode;	// Ο κόμβος με το ελάχιστο κλειδί
 	protected Comparator c;
 
+	// Constructor
 	public BinomialQueue(Comparator com, int fsize) {
 		nofItems = 0;
 		minPosition = 0;
@@ -19,20 +20,24 @@ public class BinomialQueue {
 		Forest = new dynamicArray(fsize);
 	}
 
+	// Επιστρέφει το πλήθος των στοιχείων
 	public int size() {
 		return nofItems;
 	}
 
-	protected int forestLength(){
+	// Επιστρέφει το πλήθος των δέντρων
+	protected int forestLength() {
 		return Forest.size();
 	}
 
+	// Επιστρέφει το j-στό δέντρο
 	protected bqNode getTree(int j) {
 		bqNode t = (bqNode)Forest.get(j);
 		Forest.set(j, null);
 		return t;
 	}
 
+	// Συνένωση των δύο δέντρων Tv, Tw
 	protected bqNode mergeTrees(bqNode v, bqNode w) {
 		// Αν το αριστερό παιδί είναι κενό, επιστρέφει το δεξί παιδί
 		if (v == null) {
@@ -54,27 +59,29 @@ public class BinomialQueue {
 		}
 	}
 
+	// Εισαγωγή στοιχείου
 	public bqNode insert(Item i) { 
-		bqNode insNode = new bqNode(i);
+		bqNode insNode = new bqNode(i);		// Στοιχειώδες δέντρο
 		bqNode root = insNode;
 		int j = 0;
 		if (nofItems == 0) {
 			Forest.set(0, minItemNode = insNode);
-		} else {
+		} else {	// συνεχόμενη προσθήκη, εξομοιώνοντας την δυαδική πρόσθεση
 			while (true) {
-				if (Forest.get(j) == null) {
+				if (Forest.get(j) == null) {	// Κενή θέση
 					Forest.set(j, root);
 					break;
-				} else {
+				} else {	// Συνένωση των δέντρων με παραγωγή κρατουμένου
 					root = mergeTrees(root, (bqNode)Forest.get(j)); 
 					Forest.set(j, null);
 					j++;
 				}
 			}
+			// Καθορισμός ελαχίστου
 			minItemNode = (c.greater(i.getKey(), minItemNode.getKey()) ? minItemNode : insNode);
 		}
 
-		nofItems++;
+		nofItems++; // Ενημέρωση και εύρεση ελαχίστου κόμβου
 		for (j = 0, minPosition = 0; j < Forest.size(); j++, minPosition++) {
 			if (Forest.get(j) == minItemNode) {
 				break;
@@ -83,6 +90,7 @@ public class BinomialQueue {
 		return insNode;
 	}
 
+	// Επιστρέφει το μικρότερο στοιχείο
 	public Item Min() {
 		if (nofItems == 0) {
 			return null;
@@ -90,50 +98,53 @@ public class BinomialQueue {
 		return minItemNode.getItem();
 	}
 
+	// Διαγραφή ελαχίστου στοιχείου
 	public Item removeMin() {
 		if (nofItems == 0) {
 			return null;
 		}
 
-		Item max = Min();
-		bqNode[] delForest = new bqNode[minPosition];
+		Item max = Min(); // Το στοιχείο που θα αφαιρεθεί
+		bqNode[] delForest = new bqNode[minPosition];   // Βοηθητικός πίνακας
 		bqNode cursor = (bqNode)minItemNode.getLeft();
 		bqNode carry = null;
 
 		for (int i = minPosition - 1; i > -1; i--) { 
-			delForest[i] = cursor; 
-			cursor=(bqNode)cursor.getRight();
-			delForest[i].setRight(null);
+			delForest[i] = cursor;				// Διάσπαση του δέντρου του
+			cursor=(bqNode)cursor.getRight();	// ελαχίστου στα συστατικά
+			delForest[i].setRight(null);		// του δέντρα
 			delForest[i].setParent(null); 
 		}
-		Forest.set(minPosition, null);
+		Forest.set(minPosition, null); // Διαγραφή του παλιού ελάχιστου δέντρου
 
 		cursor = null;
+		// Διαδοχική προσθήκη των παραγόμενων δέντρων στη δομή. Στις επεξηγήσεις,
+		// το X + Y + Z αναφέρεται στο δάσος, στο παραγόμενο δάσος και στο κρατούμενο
 		for (int j = 0; j < minPosition; j++) {
 			if ((cursor = (bqNode)Forest.get(j)) == null) {
-				if (carry == null) { // 0+1+0
+				if (carry == null) {		// 0 + 1 + 0
 					Forest.set(j, delForest[j]);
-					//  if (j >= minPosition-1) break;
-				} else { // 0+1+1
+				} else { 					// 0 + 1 + 1
 					carry = mergeTrees(delForest[j], carry);
 				}
 			} else {
-				if (carry == null) { //1+1+0
+				if (carry == null) {		// 1 + 1 + 0
 					carry = mergeTrees(delForest[j], cursor);
 					Forest.set(j, null);
-				} else {   //1+1+1
+				} else {					// 1 + 1 + 1
 					carry = mergeTrees(carry,delForest[j]);
 				}
 			}
 		}
 
-		if (--nofItems == 0) {
+		if (--nofItems == 0) {		// κενή δομή!
 			minItemNode = null;
-			minPosition=-1;
-		} else {
-			Forest.set(minPosition, mergeTrees(carry,(bqNode)Forest.get(minPosition))); //1+0+1
-			for (minPosition = 0; Forest.get(minPosition) == null; minPosition++);
+			minPosition = -1;
+		} else {							// 1 + 0 + 1
+			Forest.set(minPosition, mergeTrees(carry,(bqNode)Forest.get(minPosition)));
+			for (minPosition = 0; Forest.get(minPosition) == null; minPosition++); // πρώτη μη κενή θέση
 			minItemNode = (bqNode)Forest.get(minPosition);
+			// εύρεση ελαχίστου κόμβου
 			for (int j = minPosition + 1; j < Forest.size(); j++) {
 				if (( (cursor = (bqNode)Forest.get(j)) != null) && (c.greater(minItemNode.getKey(),cursor.getKey()) )) {
 					minPosition = j;
@@ -144,14 +155,7 @@ public class BinomialQueue {
 		return max;
 	}
 
-	/* private bqNode getleftSibling(bqNode v) {
-	bpNode s;
-	s=(bqNode)v.getParent().getLeft();
-	while((bqNode)s.getRight()!=v)
-		s=(bqNode)s.getRight();
-	return s;
-	}*/
-
+	// Προαγωγή του v λόγω μείωσης κλειδιού σε priority
 	private bqNode promote(bqNode v, Object priority) {
 		bqNode p;
 		Item pItem, vItem;
@@ -160,35 +164,39 @@ public class BinomialQueue {
 		v.setKey(priority);
 		vItem = v.getItem();
 
-		if (c.greater(Min().getKey(), priority)) {
+		if (c.greater(Min().getKey(), priority)) { // γίνεται το νέο ελάχιστο
 			flag = true;
 		}
 
-		while (((p = (bqNode)v.getParent()) != null) && (c.greater(p.getKey(),priority))) {
+		// Προβιβάζουμε το vItem όσο είναι μικρότερο από τον πατέρα
+		while (((p = (bqNode)v.getParent()) != null) && (c.greater(p.getKey(), priority))) {
 			pItem = p.getItem();
 			p.setItem(vItem);
 			v.setItem(pItem);
 			v = p;
 		}
 
-		if (flag) {
-			minItemNode = v;
+		if (flag) {  // ενημέρωση ότι έγινε το νέο ελάχιστο
+			minItemNode = v; // και εύρεση της θέσης του
 			for (minPosition = 0; ((bqNode)Forest.get(minPosition)) != v; ++minPosition);
 		}
 		return v;
 	}
 
+	// Υποβιβασμός στοιχείου λόγω αύξησης του κλαιδιού του σε priority
 	private bqNode demote(bqNode v, Object priority) {
-		Item delItem = delete(v); 
-		delItem.setKey(priority);
-		return insert(delItem);
+		Item delItem = delete(v);   // διαγραφή
+		delItem.setKey(priority);   // ενημέρωση κλειδιού
+		return insert(delItem);     // και εισαγωγή εκ νέου
 	}
 
-	public Item delete(bqNode v){
-		promote(v, c.min()); 
-		return removeMin();
+	// Διαγραφή του κόμβου v
+	public Item delete(bqNode v) {
+		promote(v, c.min());        // προσωρινή προαγωγή του σε 
+		return removeMin();			// ελάχιστο και διαγραφή του
 	}
 
+	// Αλλαγή προτεραιότητας
 	public bqNode changePriority(bqNode v, Object priority) {
 		if (c.equal(v.getKey(), priority)) {
 			return v;
