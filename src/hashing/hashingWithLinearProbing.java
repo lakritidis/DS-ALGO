@@ -127,6 +127,7 @@ public class hashingWithLinearProbing {
 	}
 
 	public void showHashTable() {
+		System.out.print("Inserted elements" + n);
 		for (int i = 0; i < m; i++) {
 			if (H[i] == null) {
 				System.out.print("--");
@@ -135,7 +136,6 @@ public class hashingWithLinearProbing {
 			} else {
 				System.out.print(H[i].getKey() + " ");
 			}
-			// System.out.print((H[i] == null ? "--" : (H[i].getKey() ==null?"X":H[i].getKey()))+" ");
 		}
 		System.out.println();
 	}
