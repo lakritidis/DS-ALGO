@@ -297,7 +297,6 @@ public class DSA_Array {
 	public void heapify() {
 		int N = a.length - 1;
 		int k = N % 2 == 0 ? N/2 - 1 : N/2;
-		Object temp;
 		for (; k >=0 ; k--)	{		// φάση δόμησης Σωρού
 			makeHeap(k, N);
 		}
