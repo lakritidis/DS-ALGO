@@ -135,7 +135,7 @@ public class abTree extends LinkedGeneralTree{
 	// Επιδιόρθωση ελλείματος παιδιών στον κόμβο v.
 	// Η διαδικασία συνεχίζεται μέχρι να μην υπάρχει έλλειμμα ή να φτάσουμε στη ρίζα.
 	private void balanceUnderflow(abTNode v) {
-		boolean underflow = true, leftFuse = false, rightFuse = false;
+		boolean underflow = true, leftFuse = false;
 		abTNode sibling;
 		TNode temp; 
 		if (v == root()) {
