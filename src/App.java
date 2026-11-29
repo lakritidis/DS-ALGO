@@ -1,5 +1,7 @@
 import comparator.Comparator;
 
+import items.*;
+
 import tutorial.Artist;
 import tutorial.Painter;
 import tutorial.Jcf;
@@ -7,11 +9,14 @@ import tutorial.Jcf;
 import lists.SearchNodeList;
 import lists.SNode;
 import lists.SinglyNodeList;
+
 import trees.AvlTree;
 import trees.BinarySearchTree;
 import trees.RedBlackTree;
 import trees.abTree;
 import trees.abTNode;
+import trees.MaxHeap;
+import trees.MinHeap;
 
 import hashing.hashOperator;
 import hashing.hashingWithChaining;
@@ -20,7 +25,8 @@ import hashing.hashingWithLinearProbing;
 import priorityQueues.BinomialQueue;
 import priorityQueues.FibonacciHeap;
 
-import items.*;
+import unionFind.*;
+
 
 public class App {
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -538,6 +544,39 @@ public class App {
 		}
 	}
 
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//// UnionFind
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	public static void unionFind_example(int uf_type) {
+		UnionFind U;
+
+		if (uf_type == 1) {
+			U = new quickUnionSlowFind(16);
+		} else if (uf_type == 2) {
+			U = new quickFindSlowUnion(16);
+		} else if (uf_type == 3) {
+			U = new weightedUnion(16);
+		} else {
+			U = new weightedUnionPathCompression(16);
+		}
+
+		U.union(0,1); U.showSets();
+		U.union(12,13); U.showSets();
+		U.union(2,3); U.showSets();
+		U.union(5,6); U.showSets();
+		U.union(7,8); U.showSets();
+		U.union(14,15); U.showSets();
+		U.union(9,10); U.showSets();
+		U.union(3,5); U.showSets();  
+		U.union(0,4); U.showSets();
+		U.union(8,10); U.showSets(); 
+		U.union(11,12); U.showSets(); 
+		U.union(5,9); U.showSets(); 
+		U.union(13,14); U.showSets(); 
+		U.union(1,9); U.showSets(); 
+		U.union(4,15); U.showSets();
+	}
+
     public static void main(String[] args) throws Exception {
 		// Java/Java Collections Framework Tutorials
 		// JavaTutorial();
@@ -562,9 +601,12 @@ public class App {
 
 		// Priority Queues
 		// MaxHeap_array_example(true);
-		binomialQueue_example(false, true);
+		// HeapTree_example();
+		// binomialQueue_example(false, true);
 		// fibonacciHeap_example(true, true);
 
+		// UnionFind structures
+		unionFind_example(2);
 		// System.out.print("OK");
     }
 }
