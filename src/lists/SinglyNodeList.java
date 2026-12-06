@@ -192,8 +192,8 @@ public class SinglyNodeList {
 		}
 
 		// εάν το μέγιστο είναι στο τέλος πρέπει να χρησιμοποιήσουμε τον precursor
-		if (curMax==tail) {
-			maxTemp=removeAfter(precursor);
+		if (curMax == tail) {
+			maxTemp = removeAfter(precursor);
 			insertFirst(maxTemp);
 			return;
 		}
@@ -252,5 +252,9 @@ public class SinglyNodeList {
 			p = p.getNext();
 		}
 		System.out.print("]");
+	}
+
+	public SNode getHead() {
+		return head;
 	}
 }

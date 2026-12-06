@@ -25,6 +25,8 @@ import hashing.hashingWithLinearProbing;
 import priorityQueues.BinomialQueue;
 import priorityQueues.FibonacciHeap;
 
+import graphs.GraphList;
+import graphs.GraphMatrix;
 import unionFind.*;
 
 
@@ -193,7 +195,7 @@ public class App {
 
 		// 6. Παραδείγματα κλήσης της deleteItem - Διαγραφή εγγραφών
 		System.out.println("DeleteItem examples");
-		int [] deleteKeys = {22, 20 };
+		int [] deleteKeys = { 22, 20 };
 		for (int i = 0; i < deleteKeys.length; i++) {
 			int itemKey = deleteKeys[i];
 			System.out.print("Διαγραφή εγγραφής με κλειδί " + itemKey + " από το λεξικό... ");
@@ -577,6 +579,67 @@ public class App {
 		U.union(4,15); U.showSets();
 	}
 
+	public static void Graph_example(int graph_type) {
+		if (graph_type == 1) {
+			GraphList G = new GraphList(11, 0);
+			G.addEdge(0, 1);
+			G.addEdge(0, 4);
+			G.addEdge(0, 5);
+			G.addEdge(0, 9);
+			G.addEdge(1, 2);
+			G.addEdge(1, 3);
+			G.addEdge(2, 3);
+			G.addEdge(2, 10);
+			G.addEdge(3, 7);
+			G.addEdge(3, 10);
+			G.addEdge(4, 5);
+			G.addEdge(4, 7);
+			G.addEdge(5, 6);
+			G.addEdge(6, 7);
+			G.addEdge(6, 8);
+			G.addEdge(7, 8);
+
+			System.out.println("Graph representation using Adjacency Lists:");
+			G.display();
+
+			System.out.println("Depth-First Search (DFS) starting from vertex 0:");
+			G.dfs(0);
+
+			System.out.println("Breadth-First Search (BFS) starting from vertex 0:");
+			G.reset();
+			G.bfs(0);
+
+		} else if (graph_type == 2) {
+			GraphMatrix G = new GraphMatrix(11, 0);
+			G.addEdge(0, 1);
+			G.addEdge(0, 4);
+			G.addEdge(0, 5);
+			G.addEdge(0, 9);
+			G.addEdge(1, 2);
+			G.addEdge(1, 3);
+			G.addEdge(2, 3);
+			G.addEdge(2, 10);
+			G.addEdge(3, 7);
+			G.addEdge(3, 10);
+			G.addEdge(4, 5);
+			G.addEdge(4, 7);
+			G.addEdge(5, 6);
+			G.addEdge(6, 7);
+			G.addEdge(6, 8);
+			G.addEdge(7, 8);
+
+			System.out.println("Graph representation using Adjacency Matrix:");
+			G.display();
+
+			System.out.println("Depth-First Search (DFS) starting from vertex 0:");
+			G.dfs(0);
+
+			System.out.println("Breadth-First Search (BFS) starting from vertex 0:");
+			G.reset();
+			G.bfs(0);
+		}
+	}
+
     public static void main(String[] args) throws Exception {
 		// Java/Java Collections Framework Tutorials
 		// JavaTutorial();
@@ -606,7 +669,9 @@ public class App {
 		// fibonacciHeap_example(true, true);
 
 		// UnionFind structures
-		unionFind_example(2);
+		// unionFind_example(2);
+
+		Graph_example(2);
 		// System.out.print("OK");
     }
 }

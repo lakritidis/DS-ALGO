@@ -60,4 +60,13 @@ public class FiFo {
 		return temp.getElement();
 	}
 
+	public void display() {
+		System.out.print("\tQueue contents: ");
+		SNode current = head;
+		while (current != null) {
+			System.out.print(current.getElement() + ", ");
+			current = current.getNext();
+		}
+		System.out.println();
+	}
 }

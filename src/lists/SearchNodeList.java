@@ -82,7 +82,7 @@ public class SearchNodeList extends SinglyNodeList {
 
 	// Διαγράφει το item με κλειδί key από την δομή μας, εφ’ όσον υπάρχει τέτοιο, επιστρέφοντας true.
 	// Διαφορετικά,  επιστρέφει false.
-	public boolean deleteItem(Object key){
+	public boolean deleteItem(Object key) {
 		SNode found = findNode(key);
 		Item checkItem;
 
@@ -114,9 +114,14 @@ public class SearchNodeList extends SinglyNodeList {
 			return ;
 		}
 
-		while (temp != null){ //όσο δεν είμαστε εκτός λίστας
+		while (temp != null) { //όσο δεν είμαστε εκτός λίστας
 			Item tmp = (Item)temp.getElement();
-			System.out.print("<" + tmp.getKey() + " , " + tmp.getInfo() + "> ");
+			if (tmp.getInfo() == null) {
+				System.out.print("<" + tmp.getKey() + "> ");
+			} else {
+				System.out.print("<" + tmp.getKey() + " , " + tmp.getInfo() + "> ");
+			}
+
 			temp = temp.getNext();
 		}
 		System.out.println("");
