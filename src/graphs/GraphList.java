@@ -105,6 +105,51 @@ public class GraphList {
 		}
 	}
 
+	public void topologicalSort() {
+		int v;
+		int [] aux = new int[vertices]; // βοηθητικός πίνακας με τους βαθμούς εισόδου των κορυφών
+		int [] order = new int[vertices]; // πίνακας με τη διάταξη των κορυφών
+		for (v = 0; v < vertices; v++) { // αρχικοποίηση
+			aux[v] = 0;
+			order[v] = -1;
+		}
+
+		for (v = 0; v < vertices; v++) { // υπολογισμός βαθμού εισόδου κορυφών
+			for (SNode x = adj[v].getHead(); x != null; x = x.getNext()) {
+				int xKey = (int)((Item)x.getElement()).getKey();
+				aux[xKey]++;
+			}
+		}
+
+		FiFo q = new FiFo(); 
+		for (v = 0; v < vertices; v++) {
+			if (aux[v] == 0) {
+				System.out.println("Κορυφή " + v + " είναι πηγή");
+				q.enqueue(v); // αν ο βαθμός εισόδου είναι 0, έγινε πηγή
+			}
+		}
+
+		for (int i = 0; !q.isEmpty(); i++) {
+			order[i] = (v = (int)q.dequeue()); // αφαίρεση της επόμενης πηγής
+			System.out.println("Αφαίρεση Πηγής-Κορυφής: " + v + " από το γράφημα");
+			for (SNode x = adj[v].getHead(); x != null; x = x.getNext()) {
+				int xKey = (int)((Item)x.getElement()).getKey();
+				--aux[xKey];			// ενημέρωση των βαθμών εισόδου των γειτονικών κορυφών
+				if (aux[xKey] == 0) {	// αν κάποια γειτονική κορυφή έχει βαθμό εισόδου 0 την προσθέτουμε στην ουρά
+					System.out.println("Κορυφή " + xKey + " είναι πηγή");
+					q.enqueue(xKey); 
+				}
+			}
+		}
+
+		for (v = 0; v < vertices; v++) {
+			if (order[v] == -1) {
+				System.out.println("Το γράφημα δεν είναι DAG");
+				return;
+			}
+		}
+	}
+
 	// Εμφανίζει το γράφημα.
 	public void display() {
 		for (int v = 0; v < vertices; v++) {

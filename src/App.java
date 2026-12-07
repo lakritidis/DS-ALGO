@@ -640,6 +640,31 @@ public class App {
 		}
 	}
 
+	public static void GraphTopologicalSort_example() {
+		// NOT-A-DAG
+		GraphList G_NO_DAG = new GraphList(8, 1);
+		G_NO_DAG.addEdge(0, 1);
+		G_NO_DAG.addEdge(0, 2);
+		G_NO_DAG.addEdge(1, 4);
+		G_NO_DAG.addEdge(2, 3);
+		G_NO_DAG.addEdge(4, 2);
+		G_NO_DAG.addEdge(3, 4);
+		G_NO_DAG.addEdge(5, 3);
+		G_NO_DAG.addEdge(5, 4);
+		G_NO_DAG.topologicalSort();
+
+		GraphList G_DAG = new GraphList(8, 1);
+		G_DAG.addEdge(0, 1);
+		G_DAG.addEdge(0, 2);
+		G_DAG.addEdge(1, 4);
+		G_DAG.addEdge(2, 3);
+		G_DAG.addEdge(2, 4);
+		G_DAG.addEdge(4, 3);
+		G_DAG.addEdge(5, 3);
+		G_DAG.addEdge(5, 4);
+		G_DAG.topologicalSort();
+	}
+
     public static void main(String[] args) throws Exception {
 		// Java/Java Collections Framework Tutorials
 		// JavaTutorial();
@@ -671,7 +696,9 @@ public class App {
 		// UnionFind structures
 		// unionFind_example(2);
 
-		Graph_example(2);
+		// Graphs
+		// Graph_example(1);
+		GraphTopologicalSort_example();
 		// System.out.print("OK");
     }
 }
