@@ -3,6 +3,7 @@ package unionFind;
 public class weightedUnion implements UnionFind {
 	protected int[] set, setSize;
 
+	// Constructor 1: Δημιουργεί τα σύνολα {0},...,{n-1}
 	public weightedUnion(int n) {
 		set = new int[n];
 		setSize = new int[n];
@@ -13,6 +14,7 @@ public class weightedUnion implements UnionFind {
 		}
 	}
 
+	// Constructor 2: Δημιουργεί τα σύνολα με βάση τον πίνακα a
 	public weightedUnion(int[] a) {
 		set = new int[a.length];
 		setSize = new int[a.length];

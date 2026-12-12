@@ -3,6 +3,7 @@ package unionFind;
 public class weightedUnionPathCompression implements UnionFind {
 	protected int[] set, setSize;
 
+	// Constructor 1: Δημιουργεί τα σύνολα {0},...,{n-1}
 	public weightedUnionPathCompression(int n) {
 		set = new int[n];
 		setSize = new int[n];
@@ -13,6 +14,7 @@ public class weightedUnionPathCompression implements UnionFind {
 		}
 	}
 
+	// Constructor 2: Δημιουργεί τα σύνολα με βάση τον πίνακα a
 	public weightedUnionPathCompression(int[]a) {
 		set = new int[a.length];
 		setSize = new int[a.length];
@@ -22,15 +24,15 @@ public class weightedUnionPathCompression implements UnionFind {
 			setSize[i] = 1;
 		}
 	}
-		
+
 	public void showSets() {
-		for(int i=0; i<set.length; i++) {
+		for (int i = 0; i < set.length; i++) {
 			System.out.print(set[i] + " ");
 		}
 		System.out.println();
 	}
 
-	public  int find(int x) {
+	public int find(int x) {
 		if (x != set[x]) {
 			set[x] = find(set[x]); 
 		}

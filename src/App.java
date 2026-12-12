@@ -694,7 +694,7 @@ public class App {
 		// fibonacciHeap_example(true, true);
 
 		// UnionFind structures
-		unionFind_example(1);
+		unionFind_example(3);
 
 		// Graphs
 		// Graph_example(1);
