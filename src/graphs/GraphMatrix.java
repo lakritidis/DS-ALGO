@@ -1,8 +1,6 @@
 package graphs;
 
-import items.Item;
 import lists.FiFo;
-import lists.SNode;
 
 public class GraphMatrix {
 	int vertices;	// Το πλήθος των κορυφών του γράφου
