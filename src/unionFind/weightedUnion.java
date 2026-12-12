@@ -13,7 +13,7 @@ public class weightedUnion implements UnionFind {
 		}
 	}
 
-	public weightedUnion(int[]a) {
+	public weightedUnion(int[] a) {
 		set = new int[a.length];
 		setSize = new int[a.length];
 
@@ -24,7 +24,7 @@ public class weightedUnion implements UnionFind {
 	}
 
 	public void showSets() {
-		for(int i=0; i<set.length; i++) {
+		for(int i = 0; i < set.length; i++) {
 			System.out.print(set[i] + " ");
 		}
 		System.out.println();
@@ -37,23 +37,24 @@ public class weightedUnion implements UnionFind {
 		return x; 
 	}
 
-	public  boolean areInSameSet(int k, int l) {
+	public boolean areInSameSet(int k, int l) {
 		return find(k) == find(l);
 	}
 
 	public void union(int k, int l) {
-		int i = find(k), j = find(l);
+		int i = find(k);
+		int j = find(l);
 
 		if (i == j) {
 			return;
 		}
 
-		if (setSize[i] < setSize[j]) { 
-			set[i] = j;
-			setSize[j] += setSize[i];
-		} else {
-			set[j] = i;
-			setSize[i] += setSize[j];
+		if (setSize[i] < setSize[j]) {	// Το πρώτο σύνολο είναι ελαφρύτερο από το δεύτερο,
+			set[i] = j;					// οπότε κρεμάται στο δεύτερο.
+			setSize[j] += setSize[i];	// ενημέρωση του μεγέθους του δεύτερου συνόλου.
+		} else {						// Το δεύτερο σύνολο είναι ελαφρύτερο από το πρώτο,
+			set[j] = i;					// οπότε κρεμάται στο πρώτο.
+			setSize[i] += setSize[j];	// ενημέρωση του μεγέθους του πρώτου συνόλου.
 		}
 	}
 }

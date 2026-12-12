@@ -694,11 +694,11 @@ public class App {
 		// fibonacciHeap_example(true, true);
 
 		// UnionFind structures
-		// unionFind_example(2);
+		unionFind_example(1);
 
 		// Graphs
 		// Graph_example(1);
-		GraphTopologicalSort_example();
+		// GraphTopologicalSort_example();
 		// System.out.print("OK");
     }
 }
